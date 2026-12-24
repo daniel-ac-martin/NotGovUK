@@ -10,7 +10,7 @@
     "start:test": "COOKIES_SECURE=no node .",
     "test": "npm run test:unit",
     "test:ci": "npm test && npm run test:functional:ci",
-    "test:functional": "cypress run ${CYPRESS_PROJECT_ID:+--record ${CYPRESS_FLAGS}}",
+    "test:functional": "cypress run ${CYPRESS_FLAGS}",
     "test:functional:ci": "start-server-and-test 'start:test' 'http-get://localhost:8080/readiness' test:functional",
     "test:unit": "jest --passWithNoTests",
     "build": "npm run build:app && npm run build:server",
