@@ -43,7 +43,10 @@ runs:
       env:
         CYPRESS_BASE_URL: ${{ inputs.base-url }}
         CYPRESS_SMOKE: ${{ inputs.smoke }}
-        CYPRESS_FLAGS: '--browser ${{ inputs.browser }} --group "app/${{ inputs.app }},node/${{ inputs.node }},browser/${{ inputs.browser }},deployment/${{ inputs.deployment }}" --tag "app/${{ inputs.app }},node/${{ inputs.node }},browser/${{ inputs.browser }},deployment/${{ inputs.deployment }}"'
+        # Record only when there is a project ID; pull requests from forks have no access to it
+        CYPRESS_FLAGS: >-
+          --browser ${{ inputs.browser }}
+          ${{ inputs.cypress-project-id && format('--record --group "app/{0},node/{1},browser/{2},deployment/{3}" --tag "app/{0},node/{1},browser/{2},deployment/{3}"', inputs.app, inputs.node, inputs.browser, inputs.deployment) }}
         CYPRESS_PROJECT_ID: ${{ inputs.cypress-project-id }}
         CYPRESS_RECORD_KEY: ${{ inputs.cypress-record-key }}
 
