@@ -5,6 +5,19 @@ import { reactRouter } from '@react-router/dev/vite';
 import { vite as csf } from '@storybook/csf-plugin';
 import reactDocgenTypescript from '@joshwooding/vite-plugin-react-docgen-typescript';
 
+const docgen = {
+  ...reactDocgenTypescript({
+    compilerOptions: {},
+    include: [
+      '../../components/*/src/**/*.ts*'
+    ]
+  }),
+  // These shut the plugin down for good when a build ends, but React Router uses
+  // the same instance to build the client and then the server.
+  buildEnd: undefined,
+  closeBundle: undefined
+};
+
 export default defineConfig({
   build: {
     minify: false // Needed to get proper JSX snippets (only useful for docs)
@@ -15,12 +28,7 @@ export default defineConfig({
     }
   },
   plugins: [
-    reactDocgenTypescript({
-      compilerOptions: {},
-      include: [
-        '../../components/*/src/**/*.ts*'
-      ]
-    }),
+    docgen,
     csf(),
     html(),
     mdx(),
