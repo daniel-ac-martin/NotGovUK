@@ -43,7 +43,8 @@ runs:
       env:
         CYPRESS_BASE_URL: ${{ inputs.base-url }}
         CYPRESS_SMOKE: ${{ inputs.smoke }}
-        CYPRESS_FLAGS: '--browser ${{ inputs.browser }} --group "app/${{ inputs.app }},node/${{ inputs.node }},browser/${{ inputs.browser }},deployment/${{ inputs.deployment }}" --tag "app/${{ inputs.app }},node/${{ inputs.node }},browser/${{ inputs.browser }},deployment/${{ inputs.deployment }}"'
+        CYPRESS_FLAGS: '--browser ${{ inputs.browser }}'
+        CYPRESS_RECORD_FLAGS: '--group "app/${{ inputs.app }},node/${{ inputs.node }},browser/${{ inputs.browser }},deployment/${{ inputs.deployment }}" --tag "app/${{ inputs.app }},node/${{ inputs.node }},browser/${{ inputs.browser }},deployment/${{ inputs.deployment }}"'
         CYPRESS_PROJECT_ID: ${{ inputs.cypress-project-id }}
         CYPRESS_RECORD_KEY: ${{ inputs.cypress-record-key }}
 

@@ -9,7 +9,7 @@
     "start": "next start",
     "test": "npm run test:unit",
     "test:ci": "npm test && npm run test:functional:ci",
-    "test:functional": "cypress run ${CYPRESS_PROJECT_ID:+--record ${CYPRESS_FLAGS}}",
+    "test:functional": "cypress run ${CYPRESS_FLAGS} ${CYPRESS_PROJECT_ID:+--record ${CYPRESS_RECORD_FLAGS}}",
     "test:functional:ci": "start-server-and-test 'start' 'http-get://localhost:3000/' test:functional",
     "test:unit": "jest --passWithNoTests",
     "clean": "rm -rf dist/ .next/"
