@@ -1,4 +1,4 @@
-FROM cypress/included:16.6.0
+FROM cypress/included:16.7.0
 
 RUN mv /root/.cache /home/node/.cache && \
     mkdir -p /cypress && \
