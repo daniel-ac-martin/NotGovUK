@@ -17,7 +17,8 @@ docs_target_dir = $(target_dir)/apps/docs
 docs_targets = \
 	$(docs_target_dir)/src/app/app.scss \
 	$(docs_target_dir)/src/app/root.tsx \
-	$(docs_target_dir)/vite.config.ts
+	$(docs_target_dir)/vite.config.ts \
+	$(docs_target_dir)/vite.config.server.ts
 skel_deps = \
 	$(patsubst $(source_dir)/%,$(target_dir)/%,$(sources)) \
 	$(docs_targets)
@@ -25,7 +26,8 @@ proto_target_dir = $(build_dir)/skel-prototype
 skel_proto_deps = \
 	$(proto_target_dir)/src/app/app.scss \
 	$(proto_target_dir)/src/app/root.tsx \
-	$(proto_target_dir)/vite.config.ts
+	$(proto_target_dir)/vite.config.ts \
+	$(proto_target_dir)/vite.config.server.ts
 plopfile = $(build_dir)/plopfile.js
 
 .PHONY: all clean debug
